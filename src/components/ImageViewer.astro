@@ -1,0 +1,52 @@
+<dialog class="image-viewer" aria-label="Photograph viewer">
+  <button class="viewer-close" type="button" aria-label="Close image viewer">Close <span aria-hidden="true">×</span></button>
+  <button class="viewer-arrow viewer-previous" type="button" aria-label="Previous image">←</button>
+  <figure class="viewer-figure">
+    <img src="" alt="" />
+    <figcaption>
+      <span class="viewer-title"></span>
+      <span class="viewer-source"></span>
+    </figcaption>
+  </figure>
+  <button class="viewer-arrow viewer-next" type="button" aria-label="Next image">→</button>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.image-viewer');
+  const viewerImage = viewer?.querySelector<HTMLImageElement>('img');
+  const viewerTitle = viewer?.querySelector<HTMLElement>('.viewer-title');
+  const viewerSource = viewer?.querySelector<HTMLElement>('.viewer-source');
+  const entries = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-trigger'));
+  let activeEntry = 0;
+
+  function showEntry(index: number) {
+    if (!viewer || !viewerImage || !viewerTitle || !viewerSource || entries.length === 0) return;
+    activeEntry = (index + entries.length) % entries.length;
+    const entry = entries[activeEntry];
+    const image = entry.querySelector('img');
+    if (!image) return;
+    viewerImage.src = entry.dataset.image || image.currentSrc || image.src;
+    viewerImage.alt = image.alt;
+    viewerTitle.textContent = entry.dataset.title || '';
+    viewerSource.textContent = entry.dataset.source || '';
+  }
+
+  entries.forEach((entry, index) => {
+    entry.addEventListener('click', () => {
+      showEntry(index);
+      viewer?.showModal();
+    });
+  });
+
+  viewer?.querySelector('.viewer-close')?.addEventListener('click', () => viewer.close());
+  viewer?.querySelector('.viewer-previous')?.addEventListener('click', () => showEntry(activeEntry - 1));
+  viewer?.querySelector('.viewer-next')?.addEventListener('click', () => showEntry(activeEntry + 1));
+  viewer?.addEventListener('close', () => entries[activeEntry]?.focus());
+  viewer?.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') showEntry(activeEntry - 1);
+    if (event.key === 'ArrowRight') showEntry(activeEntry + 1);
+  });
+</script>

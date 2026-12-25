@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { about, aboutPortraitAlt, aboutPortraitImage, currently, githubUrl, instagramUrl, interests, labNotes, selectedProjects, steamProfileUrl } from '../data/site';
+
+const description = 'Meet Tharun: his interests, ambitions, experiments, photography, and selected software projects.';
+---
+
+<BaseLayout title="Tharun — tharun.ceo" description={description}>
+  <a class="skip-link" href="#main">skip to content</a>
+  <div class="page-shell">
+    <SiteHeader />
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="availability-dot"></span> a personal field guide</p>
+          <h1 id="intro-title">hey, i'm<br /><em>tharun.</em></h1>
+          <p class="hero-intro">Curious about the world, how things work, and what we can make from an idea.</p>
+          <div class="hero-links"><a href="#about">get to know me <span aria-hidden="true">↓</span></a><a href="/photography">look through my photographs <span aria-hidden="true">↗</span></a></div>
+          <p class="hero-note">space · the outdoors · photographs · things worth making</p>
+        </div>
+        <figure class="hero-art">
+          <img src="/images/lone-cyclist-in-mist.png" alt="A lone cyclist and bicycle silhouetted on a wet road in a blue misty forest." width="941" height="1671" fetchpriority="high" />
+          <figcaption><span>into the quiet</span><span>a pause between places</span></figcaption>
+          <span class="hero-index" aria-hidden="true">01 / 07</span>
+        </figure>
+      </section>
+
+      <section class:list={['editorial-section', 'about-section', { 'has-portrait': Boolean(aboutPortraitImage) }]} id="about" aria-labelledby="about-title">
+        <div class="section-label"><span>01</span><h2 id="about-title">about me</h2></div>
+        <div class="section-body about-body">
+          <p class="section-lead">A life that moves between the open road and the workbench.</p>
+          {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <a class="text-link" href="#hobbies">a few things i love <span aria-hidden="true">↓</span></a>
+        </div>
+        {aboutPortraitImage && <figure class="about-portrait"><img src={aboutPortraitImage} alt={aboutPortraitAlt} /><figcaption>a little more about me</figcaption></figure>}
+      </section>
+
+      <section class="editorial-section world-section" id="hobbies" aria-labelledby="world-title">
+        <div class="section-label"><span>02</span><h2 id="world-title">my hobbies</h2></div>
+        <div class="section-body">
+          <p class="section-lead">The hobbies and questions I keep coming back to.</p>
+          <ul class="interest-list">
+            {interests.map((interest, index) => <li><span class="interest-number">0{index + 1}</span><div><h3>{interest.name}</h3><p>{interest.note}.</p></div><span class="interest-mark" aria-hidden="true">↗</span></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="dream-section" id="dreams" aria-labelledby="dream-title">
+        <div class="dream-overline"><span>03 — looking ahead</span><span>dreams & ambitions</span></div>
+        <div class="dream-content"><h2 id="dream-title">A future with room<br />to <em>think big.</em></h2><div><p>{about.dream}</p><a class="dream-place" href={about.dreamUrl} target="_blank" rel="noreferrer">{about.dreamUniversity}<span>{about.dreamLocation}</span><span aria-hidden="true">↗</span></a></div></div>
+      </section>
+
+      <section class="current-strip" id="currently" aria-labelledby="currently-title">
+        <div class="current-heading"><span class="eyebrow">04 — a small update</span><h2 id="currently-title">currently</h2></div>
+        <div class="current-items">{currently.map((item) => <p><span>{item.label}</span>{item.text}.</p>)}</div>
+      </section>
+
+      <section class="lab-section" id="lab" aria-labelledby="lab-title">
+        <div class="section-label"><span>05</span><h2 id="lab-title">invention lab</h2></div>
+        <div class="lab-content"><p class="section-lead">Ideas are more interesting once they leave the page.</p><p>A home for physical creations, the assistant I imagine building, and prototypes that teach me something along the way.</p>
+          <ul class="lab-list">{labNotes.map((note) => <li><span class="lab-pulse"></span><div><h3>{note.title}</h3><p>{note.description}.</p></div><span class="status">{note.status}</span></li>)}</ul>
+        </div>
+      </section>
+
+      <section class="editorial-section projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-label"><span>06</span><h2 id="projects-title">selected projects</h2></div>
+        <div class="section-body"><p class="section-lead">Software, made with a reason to exist.</p>
+          <ul class="project-list">{selectedProjects.map((project) => <li><a href={project.href} target="_blank" rel="noreferrer"><strong>{project.title}</strong><span>{project.description}</span><span aria-hidden="true">↗</span></a></li>)}</ul>
+        </div>
+      </section>
+
+      <section class="connect-section" id="connect" aria-labelledby="connect-title">
+        <p class="eyebrow">07 — say hello</p><div class="connect-heading"><h2 id="connect-title">find me<br /><em>out there.</em></h2><p>Somewhere in the middle of making, exploring, and probably saving another photograph.</p></div>
+        <div class="social-links">
+          <a href={githubUrl} target="_blank" rel="me noreferrer"><span>GitHub</span><small>code & experiments</small><span aria-hidden="true">↗</span></a>
+          <a href={instagramUrl} target="_blank" rel="me noreferrer"><span>Instagram</span><small>frames from along the way</small><span aria-hidden="true">↗</span></a>
+          <a href={steamProfileUrl} target="_blank" rel="me noreferrer"><span>Steam</span><small>my profile</small><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="footer-wordmark" href="#home">tharun.ceo</a><span>made with curiosity · <span id="year">2026</span></span><a href="#home">back to the beginning ↑</a></footer>
+  </div>
+</BaseLayout>

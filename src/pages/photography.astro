@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ImageViewer from '../components/ImageViewer.astro';
+import { photographs } from '../data/photography';
+
+const description = 'A personal photography collection by Tharun. Each image and its accompanying words are added by Tharun.';
+---
+
+<BaseLayout title="Photography — Tharun" description={description}>
+  <a class="skip-link" href="#main">skip to content</a>
+  <div class="page-shell">
+    <SiteHeader />
+    <main id="main">
+      <section class="collection-intro">
+        <p class="eyebrow">a personal collection</p>
+        <h1>photography<span>.</span></h1>
+        <div class="collection-deck">
+          <p>Frames I choose to keep: a place, a shift in light, or a small detail that made me stop.</p>
+          <p>Every photograph and every caption here will be mine to add and describe.</p>
+        </div>
+        <span class="collection-count">{String(photographs.length).padStart(2, '0')} photographs · growing slowly</span>
+      </section>
+
+      {photographs.length ? <section class="photo-grid" aria-label="Photograph collection">
+        {photographs.map((photo, index) => <button class:list={['gallery-trigger', 'photo-tile', `ratio-${photo.ratio ?? 'landscape'}`]} type="button" data-title={photo.caption} data-source={`${photo.description}${photo.date ? ` · ${photo.date}` : ''}${photo.location ? ` · ${photo.location}` : ''}`} aria-label={`View photograph: ${photo.caption}`}>
+          <span class="photo-image"><img src={photo.image} alt={photo.alt ?? photo.description} loading={index < 2 ? 'eager' : 'lazy'} /></span>
+          <span class="photo-caption"><span><strong>{photo.caption}</strong><small>{photo.description}</small></span><span class="photo-meta">{photo.date && <small>{photo.date}</small>}{photo.location && <small>{photo.location}</small>}<span aria-hidden="true">↗</span></span></span>
+        </button>)}
+      </section> : <section class="photo-empty" aria-labelledby="photo-empty-title">
+        <div class="photo-empty-copy"><p class="eyebrow">an open collection</p><h2 id="photo-empty-title">Room for the<br />next <em>frame.</em></h2><p>Only my own photographs and the words I write for them will appear here.</p></div>
+        <div class="photo-empty-index" aria-hidden="true"><span>01</span><span>—</span><span>when it is ready</span></div>
+      </section>}
+    </main>
+    <footer class="site-footer"><a class="footer-wordmark" href="/">tharun.ceo</a><span>photography collection</span><a href="#main">back to the top ↑</a></footer>
+  </div>
+  {photographs.length > 0 && <ImageViewer />}
+</BaseLayout>

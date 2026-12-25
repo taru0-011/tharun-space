@@ -1,0 +1,11 @@
+---
+import { navigation } from '../data/site';
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Tharun, home">tharun<span>.</span>ceo</a>
+  <nav class="quick-nav" aria-label="Main navigation">
+    {navigation.map((item) => <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>)}
+  </nav>
+  <a class="header-contact" href="/#connect">say hello <span aria-hidden="true">↗</span></a>
+</header>

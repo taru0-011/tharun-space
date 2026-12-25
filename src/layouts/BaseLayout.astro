@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Tharun — tharun.ceo',
+  description = 'A personal corner of the internet: what Tharun is curious about, making, photographing, and looking forward to.',
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, 'https://tharun.ceo').href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tharun.ceo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://tharun.ceo/images/lone-cyclist-in-mist.png" />
+    <meta property="og:image:alt" content="A lone cyclist on a misty forest road." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/lone-cyclist-in-mist.png" fetchpriority="high" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const restingTitle = 'tharun.ceo';
+      let returnTimer: ReturnType<typeof setTimeout> | undefined;
+      document.addEventListener('visibilitychange', () => {
+        if (returnTimer) clearTimeout(returnTimer);
+        if (document.hidden) {
+          document.title = 'Come Back :(';
+          return;
+        }
+        document.title = 'Welcome Back :)';
+        returnTimer = setTimeout(() => {
+          if (!document.hidden) document.title = restingTitle;
+        }, 2200);
+      });
+    </script>
+  </body>
+</html>
